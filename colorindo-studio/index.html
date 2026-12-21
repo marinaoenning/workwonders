@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colorindo Studio · j.friends</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="j.friends">
+<meta property="og:title" content="Colorindo Studio — ambientes infantis">
+<meta property="og:description" content="Quartos, cantinhos de leitura e espaços de brincar pensados para a infância, com os links dos objetos de cada foto.">
+<meta property="og:url" content="https://marinaoenning.github.io/jfriends/colorindo-studio/">
+<meta property="og:image" content="https://marinaoenning.github.io/jfriends/assets/compartilhar.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Colorindo Studio, da j.friends: inspirações de ambientes infantis com os links de compra dos objetos que aparecem em cada foto.">
+<meta name="claude:search" content="Colorindo Studio, de Marina Oenning (j.friends): galeria de ambientes infantis — quartos, cantinhos de leitura e espaços de brincar — com a lista e os links de compra dos objetos de cada foto.">
+<link rel="icon" href="../assets/logo-jfriends.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+/* Colorindo Studio — mesmo papel e tinta da j.friends; a argila e o rosa da marca guiam esta seção. */
+:root{color-scheme:light;--paper:#fbf8f1;--ink:#2e1f1b;--mute:#6b605a;--slate:#24333a;--clay:#8b6440;--mist:#ecebe6;--rosa:#ecd3da;--gold:#c9a227;--green:#5d6a4c;--line:#e4dccd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.top img{height:38px;width:auto;display:block}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px}
+.top nav a:hover{background:var(--mist)}
+.capa{background:var(--clay);color:#fbf3e8;padding:clamp(48px,7vw,88px) 0;position:relative;overflow:hidden}
+.capa .k{font:700 13px/1 "Nunito Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f3dca8;margin-bottom:14px}
+.capa h1{font-size:clamp(36px,5.4vw,60px);color:#fff;font-weight:600}
+.capa p{max-width:58ch;font-size:clamp(17px,1.9vw,19px)}
+.capa .star{position:absolute;color:var(--gold);width:var(--s);height:var(--s)}
+@media(max-width:820px){.capa .star{display:none}}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:clamp(32px,5vw,48px) 0 26px}
+.filtros button{font:600 15px/1 "Nunito Sans",sans-serif;padding:11px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:#fff}
+.filtros button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,32px);padding-bottom:clamp(56px,8vw,96px)}
+.amb{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.amb .foto{position:relative;background:var(--mist)}
+.amb .foto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:rgba(251,248,241,.92);color:var(--ink);font:700 14px/30px "Nunito Sans",sans-serif;text-align:center;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.pin:hover,.pin:focus-visible{background:var(--gold);color:#fff;outline:none}
+.amb .corpo{padding:22px 24px 24px}
+.amb .tipo{font:700 12px/1 "Nunito Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:10px}
+.amb h2{font-size:24px}
+.amb .desc{color:var(--mute)}
+.itens{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
+.itens li{border-bottom:1px solid var(--line)}
+.itens a{display:flex;align-items:center;gap:12px;padding:12px 0;text-decoration:none}
+.itens a:hover .nome{text-decoration:underline}
+.itens .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mist);font:700 13px/26px "Nunito Sans",sans-serif;text-align:center}
+.itens .nome{flex:1;font-weight:600}
+.itens .loja{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.itens .ir{flex:none;font-size:14px;font-weight:700;color:var(--green)}
+.vazio{grid-column:1/-1;text-align:center;background:var(--rosa);border-radius:20px;padding:clamp(40px,6vw,64px) 24px}
+.vazio h2{font-size:clamp(26px,3.4vw,34px);font-style:italic}
+.vazio p{max-width:54ch;margin-inline:auto}
+.aviso{font-size:14px;color:var(--mute);max-width:70ch;padding-bottom:48px}
+.fim{background:var(--slate);color:#cfc8bb;padding:32px 0;font-size:14px}
+.fim .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.fim a{color:#efe8db}
+.fim img{height:30px;width:auto}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="estrela" viewBox="0 0 40 40"><path d="M20 3l4.6 10.4 11.3 1.1-8.5 7.6 2.5 11.1L20 27.4l-9.9 5.8 2.5-11.1-8.5-7.6 11.3-1.1z" fill="currentColor"/></symbol></defs></svg>
+<header class="top"><div class="wrap">
+  <a href="../"><img src="../assets/logo-jfriends.png" alt="j.friends — voltar ao início" width="122" height="38"></a>
+  <nav aria-label="Projetos"><a href="../the-book-club/">The Book Club</a><a href="../entre-historias/">Entre Histórias</a><a href="#ambientes">Ambientes</a></nav>
+</div></header>
+
+<section class="capa"><div class="wrap">
+  <svg class="star" style="--s:38px;right:9%;top:22%" aria-hidden="true"><use href="#estrela"/></svg>
+  <svg class="star" style="--s:22px;right:16%;top:60%" aria-hidden="true"><use href="#estrela"/></svg>
+  <div class="k">j.friends</div>
+  <h1>Colorindo Studio</h1>
+  <p>Ambientes infantis pensados com intenção: quartos, cantinhos de leitura e espaços de brincar que convidam à autonomia, à imaginação e às boas rotinas.</p>
+  <p>Em cada foto, você encontra a lista dos objetos que aparecem nela, com o link para comprar.</p>
+</div></section>
+
+<main class="wrap" id="ambientes">
+  <div class="filtros" role="group" aria-label="Filtrar ambientes" hidden></div>
+  <div class="grade" aria-live="polite"></div>
+  <p class="aviso">Alguns links podem ser de parceiros ou afiliados: se você comprar por eles, a j.friends pode receber uma pequena comissão, sem custo extra para você. Preços e disponibilidade são definidos por cada loja.</p>
+</main>
+
+<footer class="fim"><div class="wrap">
+  <span>j.friends · <a href="../">início</a> · <a href="mailto:oenning.macollab@gmail.com">oenning.macollab@gmail.com</a> · <a href="https://www.instagram.com/ma.oenning/" target="_blank" rel="noopener">@ma.oenning</a></span>
+  <img src="../assets/logo-jfriends-claro.png" alt="j.friends" width="96" height="30">
+</div></footer>
+
+<script>
+(() => {
+  const grade = document.querySelector('.grade'), filtros = document.querySelector('.filtros');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const url = s => /^https?:\/\//i.test(s || '') ? s : '#';
+  let lista = [], filtro = '';
+  const vazio = () => `<div class="vazio"><h2>Os primeiros ambientes estão chegando</h2><p>Em breve, quartos, cantinhos de leitura e espaços de brincar com a lista de tudo o que aparece em cada foto.</p><p><a href="https://www.instagram.com/ma.oenning/" target="_blank" rel="noopener">Acompanhe no Instagram @ma.oenning</a></p></div>`;
+  const cartao = (a, i) => {
+    const itens = a.itens || [];
+    const pins = itens.map((it, j) => (it.x != null && it.y != null) ? `<a class="pin" href="#item-${i}-${j}" style="left:${+it.x}%;top:${+it.y}%" aria-label="${esc(it.nome)}">${j + 1}</a>` : '').join('');
+    return `<article class="amb"><div class="foto"><img src="${esc(a.foto)}" alt="${esc(a.alt || a.titulo)}" loading="lazy">${pins}</div>
+      <div class="corpo">${a.tipo ? `<div class="tipo">${esc(a.tipo)}</div>` : ''}<h2>${esc(a.titulo)}</h2>${a.descricao ? `<p class="desc">${esc(a.descricao)}</p>` : ''}
+      <ul class="itens">${itens.map((it, j) => `<li id="item-${i}-${j}"><a href="${esc(url(it.link))}" target="_blank" rel="sponsored noopener"><span class="n">${j + 1}</span><span class="nome">${esc(it.nome)}${it.loja || it.preco ? `<span class="loja">${esc([it.loja, it.preco].filter(Boolean).join(' · '))}</span>` : ''}</span><span class="ir">Ver →</span></a></li>`).join('')}</ul></div></article>`;
+  };
+  const pinta = () => {
+    const vis = lista.map((a, i) => [a, i]).filter(([a]) => !filtro || a.tipo === filtro);
+    grade.innerHTML = vis.length ? vis.map(([a, i]) => cartao(a, i)).join('') : vazio();
+    filtros.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === filtro)));
+  };
+  filtros.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { filtro = b.dataset.t; pinta(); } });
+  fetch('ambientes.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => {
+    lista = Array.isArray(d.ambientes) ? d.ambientes : [];
+    const tipos = [...new Set(lista.map(a => a.tipo).filter(Boolean))];
+    if (tipos.length > 1) { filtros.hidden = false; filtros.innerHTML = ['', ...tipos].map(t => `<button type="button" data-t="${esc(t)}">${t ? esc(t) : 'Todos'}</button>`).join(''); }
+    pinta();
+  });
+})();
+</script>
+</body>
+</html>

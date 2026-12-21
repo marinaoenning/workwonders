@@ -1,0 +1,4 @@
+{
+  "_como_preencher": "Cada ambiente: titulo, tipo (ex.: Quarto, Cantinho de leitura, Brincar), foto (arquivo em colorindo-studio/fotos/), descricao e itens. Cada item: nome, loja, link e, se quiser, preco e x/y (posição do número na foto, em % da largura/altura).",
+  "ambientes": []
+}
