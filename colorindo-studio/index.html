@@ -45,7 +45,7 @@ a{color:inherit}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,32px);padding-bottom:clamp(56px,8vw,96px)}
 .amb{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .amb .foto{position:relative;background:var(--mist)}
-.amb .foto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.amb .foto img{display:block;width:100%;height:auto}
 .pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:rgba(251,248,241,.92);color:var(--ink);font:700 14px/30px "Nunito Sans",sans-serif;text-align:center;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .pin:hover,.pin:focus-visible{background:var(--gold);color:#fff;outline:none}
 .amb .corpo{padding:22px 24px 24px}
@@ -54,7 +54,7 @@ a{color:inherit}
 .amb .desc{color:var(--mute)}
 .itens{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
 .itens li{border-bottom:1px solid var(--line)}
-.itens a{display:flex;align-items:center;gap:12px;padding:12px 0;text-decoration:none}
+.itens a,.itens .sem{display:flex;align-items:center;gap:12px;padding:12px 0;text-decoration:none}
 .itens a:hover .nome{text-decoration:underline}
 .itens .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mist);font:700 13px/26px "Nunito Sans",sans-serif;text-align:center}
 .itens .nome{flex:1;font-weight:600}
@@ -102,7 +102,8 @@ a{color:inherit}
 (() => {
   const grade = document.querySelector('.grade'), filtros = document.querySelector('.filtros');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const url = s => /^https?:\/\//i.test(s || '') ? s : '#';
+  const url = s => /^https:\/\//i.test(s || '') ? s : '';
+  const lojaDe = (it) => { if (it.loja) return it.loja; try { const h = new URL(it.link).hostname.replace(/^www\./, ''); return /(^|\.)(meli\.la|mercadolivre\.com\.br|mercadolibre\.com)$/.test(h) ? 'Mercado Livre' : /amzn\.to|amazon\.com\.br/.test(h) ? 'Amazon' : h; } catch (e) { return ''; } };
   let lista = [], filtro = '';
   const vazio = () => `<div class="vazio"><h2>Os primeiros ambientes estão chegando</h2><p>Em breve, quartos, cantinhos de leitura e espaços de brincar com a lista de tudo o que aparece em cada foto.</p><p><a href="https://www.instagram.com/colorindo.studio/" target="_blank" rel="noopener">Acompanhe no Instagram @colorindo.studio</a></p></div>`;
   const cartao = (a, i) => {
@@ -110,7 +111,7 @@ a{color:inherit}
     const pins = itens.map((it, j) => (it.x != null && it.y != null) ? `<a class="pin" href="#item-${i}-${j}" style="left:${+it.x}%;top:${+it.y}%" aria-label="${esc(it.nome)}">${j + 1}</a>` : '').join('');
     return `<article class="amb"><div class="foto"><img src="${esc(a.foto)}" alt="${esc(a.alt || a.titulo)}" loading="lazy">${pins}</div>
       <div class="corpo">${a.tipo ? `<div class="tipo">${esc(a.tipo)}</div>` : ''}<h2>${esc(a.titulo)}</h2>${a.descricao ? `<p class="desc">${esc(a.descricao)}</p>` : ''}
-      <ul class="itens">${itens.map((it, j) => `<li id="item-${i}-${j}"><a href="${esc(url(it.link))}" target="_blank" rel="sponsored noopener"><span class="n">${j + 1}</span><span class="nome">${esc(it.nome)}${it.loja || it.preco ? `<span class="loja">${esc([it.loja, it.preco].filter(Boolean).join(' · '))}</span>` : ''}</span><span class="ir">Ver →</span></a></li>`).join('')}</ul></div></article>`;
+      <ul class="itens">${itens.map((it, j) => { const u = url(it.link), info = [u ? lojaDe(it) : it.loja, it.preco].filter(Boolean).join(' · '), meio = `<span class="n">${j + 1}</span><span class="nome">${esc(it.nome)}${info ? `<span class="loja">${esc(info)}</span>` : ''}</span>`; return `<li id="item-${i}-${j}">${u ? `<a href="${esc(u)}" target="_blank" rel="sponsored noopener">${meio}<span class="ir">Ver →</span></a>` : `<div class="sem">${meio}<span class="ir" style="color:var(--mute);font-weight:400">link em breve</span></div>`}</li>`; }).join('')}</ul></div></article>`;
   };
   const pinta = () => {
     const vis = lista.map((a, i) => [a, i]).filter(([a]) => !filtro || a.tipo === filtro);

@@ -1,4 +1,56 @@
 {
-  "_como_preencher": "Cada ambiente: titulo, tipo (ex.: Quarto, Cantinho de leitura, Brincar), foto (arquivo em colorindo-studio/fotos/), descricao e itens. Cada item: nome, loja, link e, se quiser, preco e x/y (posição do número na foto, em % da largura/altura).",
-  "ambientes": []
+ "_como_preencher": "Gerado a partir do painel do Colorindo Studio (botão Publicar site). Atualizado em 2026-12-21T23:58:05.128Z",
+ "ambientes": [
+  {
+   "titulo": "Quarto infantil",
+   "tipo": "Quarto infantil com cantinho de leitura",
+   "foto": "fotos/b5e7325432e2b84ce64d8bd40b7df0ee.jpg",
+   "alt": "Quarto infantil com cantinho de leitura com sofá-cama de madeira com almofadas e ursinhos de pelúcia, prateleiras de livros na parede e luminária de piso ao lado.",
+   "descricao": "Um quarto acolhedor com sofá-cama de madeira, almofadas macias e prateleiras na parede com livros à vista da criança. Favorece a leitura, o descanso e a autonomia para escolher as próprias histórias.",
+   "itens": [
+    {
+     "link": "https://meli.la/1WsuwtZ",
+     "nome": "Sofá-cama infantil de madeira com colchão bege",
+     "x": 74.1,
+     "y": 77.5
+    },
+    {
+     "link": "",
+     "nome": "Prateleira de parede para livros, branca",
+     "x": 30,
+     "y": 22
+    },
+    {
+     "link": "https://meli.la/1EWUUrG",
+     "nome": "Luminária de piso com base de madeira torneada",
+     "x": 86,
+     "y": 60
+    },
+    {
+     "link": "https://meli.la/2dcQe37",
+     "nome": "Cúpula",
+     "x": 88.1,
+     "y": 38.4
+    },
+    {
+     "link": "https://meli.la/1Sk4V6s",
+     "nome": "Almofadas",
+     "x": 54,
+     "y": 62
+    },
+    {
+     "link": "https://meli.la/2Ce1mHS",
+     "nome": "Tapete retangular de fibra natural bege",
+     "x": 42,
+     "y": 94
+    },
+    {
+     "link": "https://www.stickdecor.com.br/produto/papel-de-parede-pipa/",
+     "nome": "Papel de parede",
+     "x": 70.9,
+     "y": 36
+    }
+   ]
+  }
+ ]
 }
