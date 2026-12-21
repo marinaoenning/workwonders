@@ -104,7 +104,7 @@ a{color:inherit}
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const url = s => /^https?:\/\//i.test(s || '') ? s : '#';
   let lista = [], filtro = '';
-  const vazio = () => `<div class="vazio"><h2>Os primeiros ambientes estão chegando</h2><p>Em breve, quartos, cantinhos de leitura e espaços de brincar com a lista de tudo o que aparece em cada foto.</p><p><a href="https://www.instagram.com/ma.oenning/" target="_blank" rel="noopener">Acompanhe no Instagram @ma.oenning</a></p></div>`;
+  const vazio = () => `<div class="vazio"><h2>Os primeiros ambientes estão chegando</h2><p>Em breve, quartos, cantinhos de leitura e espaços de brincar com a lista de tudo o que aparece em cada foto.</p><p><a href="https://www.instagram.com/colorindo.studio/" target="_blank" rel="noopener">Acompanhe no Instagram @colorindo.studio</a></p></div>`;
   const cartao = (a, i) => {
     const itens = a.itens || [];
     const pins = itens.map((it, j) => (it.x != null && it.y != null) ? `<a class="pin" href="#item-${i}-${j}" style="left:${+it.x}%;top:${+it.y}%" aria-label="${esc(it.nome)}">${j + 1}</a>` : '').join('');
