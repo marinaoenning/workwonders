@@ -42,6 +42,8 @@ section{padding:clamp(52px,7vw,88px) 0}
 <style>
 .barra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(18px,4vw,40px);max-width:1100px;margin:0 auto}
 .barra a{color:#cfd2e3;text-decoration:none;font-size:15px}
+.barra .links{display:flex;gap:clamp(14px,3vw,28px);flex-wrap:wrap;justify-content:flex-end;align-items:center}
+@media(max-width:520px){.barra .links{flex-direction:column;align-items:flex-end;gap:6px}}
 .barra img{height:30px;width:auto;display:block}
 .capa{padding-top:8px;text-align:center}
 .capa .banner{width:min(860px,100%);height:auto;border-radius:18px;display:block;margin:0 auto 34px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
@@ -49,7 +51,7 @@ section{padding:clamp(52px,7vw,88px) 0}
 .capa .lead{font-size:clamp(18px,2vw,20px);max-width:62ch;margin:0 auto 10px;color:#e3e5f0}
 .capa .tag{font:italic 500 clamp(19px,2.2vw,23px)/1.45 Lora,serif;color:#b9c4ee;max-width:46ch;margin:18px auto 0}
 </style>
-<nav class="barra" aria-label="Navegação"><a href="../"><img src="../assets/logo-workwonders-claro.png" alt="Work Wonders — voltar ao início" width="95" height="30"></a><a href="../entre-historias/">Curadoria Entre Histórias →</a></nav>
+<nav class="barra" aria-label="Navegação"><a href="../"><img src="../assets/logo-workwonders-claro.png" alt="Work Wonders — voltar ao início" width="95" height="30"></a><span class="links"><a href="../">Início</a><a href="../entre-historias/">Curadoria Entre Histórias →</a></span></nav>
 <section class="capa"><div class="wrap">
   <img class="banner" src="../assets/the-book-club-banner.jpg" alt="The Book Club — Os livros do Joaquim" width="1800" height="600">
   <h1>Os Livros do Joaquim — The Book Club</h1>
