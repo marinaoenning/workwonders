@@ -1,5 +1,5 @@
 {
- "_como_preencher": "Gerado a partir do painel do Colorindo Studio (botão Publicar site). Atualizado em 2026-12-22T00:03:48.478Z",
+ "_como_preencher": "Gerado a partir do painel do Colorindo Studio (botão Publicar site). Atualizado em 2026-12-22T00:14:03.413Z",
  "ambientes": [
   {
    "titulo": "Quarto infantil com cantinho de leitura",
@@ -49,6 +49,69 @@
      "nome": "Papel de parede",
      "x": 70.9,
      "y": 36
+    }
+   ]
+  },
+  {
+   "titulo": "Espaço de brincar",
+   "tipo": "Brincar",
+   "foto": "fotos/cfc8b4c6de6d7baa640785b52d3aa56b.jpg",
+   "alt": "Sala de brincar clara com estante baixa de nichos, mesinha verde com cadeiras, cavalinho de balanço, pufe amarelo e mapas na parede.",
+   "descricao": "Ambiente amplo e iluminado, com nichos baixos para brinquedos e livros ao alcance da criança. Favorece a autonomia na hora de guardar e escolher, além do brincar livre, da leitura e da imaginação.",
+   "itens": [
+    {
+     "link": "https://meli.la/2QTbbax",
+     "nome": "Mesinha infantil de madeira verde com duas cadeiras",
+     "x": 74,
+     "y": 79
+    },
+    {
+     "link": "https://meli.la/2jHU6jo",
+     "nome": "Estante baixa branca com nichos",
+     "x": 70,
+     "y": 63
+    },
+    {
+     "link": "https://meli.la/193oTSa",
+     "nome": "Cavalinho de balanço de madeira",
+     "x": 25,
+     "y": 68
+    },
+    {
+     "link": "https://meli.la/1nXycM8",
+     "nome": "Pufe pera amarelo",
+     "x": 10,
+     "y": 79
+    },
+    {
+     "link": "https://meli.la/1RafrcU",
+     "nome": "Cesto de fibra natural com alças para brinquedos",
+     "x": 39,
+     "y": 65
+    },
+    {
+     "link": "https://meli.la/25ZFDpS",
+     "nome": "Tapete de algodão bege",
+     "x": 28,
+     "y": 86
+    },
+    {
+     "link": "https://meli.la/1pdj7qs",
+     "nome": "Tapete listrado colorido",
+     "x": 73,
+     "y": 93
+    },
+    {
+     "link": "https://meli.la/1TcQFAt",
+     "nome": "Conjunto de três quadros de mapa-múndi vintage",
+     "x": 18,
+     "y": 43
+    },
+    {
+     "link": "https://meli.la/2L7WDui",
+     "nome": "Luminária de teto branca em camadas",
+     "x": 50,
+     "y": 10
     }
    ]
   }
