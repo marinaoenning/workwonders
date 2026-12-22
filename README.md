@@ -1,6 +1,6 @@
-# j.friends
+# Work Wonders
 
-Site público da j.friends (Marina Oenning).
+Site público da Work Wonders (Marina Oenning).
 
 - `index.html` — página principal da marca
 - `the-book-club/` — página de vendas do guia "The Book Club — Os Livros do Joaquim"
