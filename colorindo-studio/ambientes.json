@@ -1,5 +1,5 @@
 {
- "_como_preencher": "Gerado a partir do painel do Colorindo Studio (botão Publicar site). Atualizado em 2026-12-22T00:14:03.413Z",
+ "_como_preencher": "Gerado a partir do painel do Colorindo Studio (botão Publicar site). Atualizado em 2026-12-31T20:20:25.722Z",
  "ambientes": [
   {
    "titulo": "Quarto infantil com cantinho de leitura",
@@ -112,6 +112,153 @@
      "nome": "Luminária de teto branca em camadas",
      "x": 50,
      "y": 10
+    }
+   ]
+  },
+  {
+   "titulo": "Quarto compartilhado com beliche em madeira",
+   "tipo": "Quarto",
+   "foto": "fotos/fd45a5557da26a3bbb26c3d2c62ffa88.jpg",
+   "alt": "Quarto infantil com beliche de madeira, escrivaninha pequena, mesa redonda baixa com banquinho, quadro de bola de futebol e tapete listrado.",
+   "descricao": "Quarto com beliche de madeira, cantinho de estudo e mesa baixa para brincar, em tons neutros e azul-acinzentado. O ambiente favorece a autonomia, o desenho e o brincar livre, além de um descanso tranquilo para duas crianças.",
+   "itens": [
+    {
+     "link": "",
+     "nome": "Beliche de madeira com escada frontal",
+     "x": 71,
+     "y": 52
+    },
+    {
+     "link": "https://meli.la/2kLZYAn",
+     "nome": "Escrivaninha infantil de madeira com prateleira",
+     "x": 32,
+     "y": 60
+    },
+    {
+     "link": "",
+     "nome": "Cadeira infantil de madeira",
+     "x": 31,
+     "y": 65
+    },
+    {
+     "link": "https://www.mercadolivre.com.br/up/MLBU5657984185?matt_tool=38524122&pdp_filters=item_id:MLB5466492891&ua=eSsSGPwobs16sW2Dzzo3mHqE6NCTTUnO3Hh4AeGCFAS51A#origin=share&sid=share&wid=MLB5466492891&action=copy",
+     "nome": "Mesa infantil redonda com banquinho de madeira clara",
+     "x": 23,
+     "y": 77
+    },
+    {
+     "link": "https://meli.la/2jFiHJU",
+     "nome": "Tapete listrado colorido de lã",
+     "x": 66,
+     "y": 89
+    },
+    {
+     "link": "https://meli.la/12XXwjr",
+     "nome": "Quadro decorativo de bola de futebol na rede",
+     "x": 34,
+     "y": 42
+    },
+    {
+     "link": "",
+     "nome": "Pufe baú acolchoado cor terracota",
+     "x": 12,
+     "y": 65
+    },
+    {
+     "link": "https://meli.la/25SMvfQ",
+     "nome": "Spot de teto preto com três focos",
+     "x": 50,
+     "y": 9
+    }
+   ]
+  },
+  {
+   "titulo": "Quarto infantil aconchegante e colorido",
+   "tipo": "Quarto",
+   "foto": "fotos/58fbb14e4c80a666a720d486d5bd73d5.jpg",
+   "alt": "Quarto infantil com cama baixa de madeira, mesinha verde com banquinhos, estante vermelha, guarda-roupa branco, sofá verde e quadros na parede.",
+   "descricao": "Quarto com cama baixa no estilo Montessori, que favorece a autonomia da criança para subir e descer sozinha. A mesinha com banquinhos, a estante aberta e o sofá dobrável incentivam a leitura e o brincar livre.",
+   "itens": [
+    {
+     "link": "https://meli.la/1ETr6tR",
+     "nome": "Cama baixa de madeira com grades laterais estilo Montessori",
+     "x": 76,
+     "y": 77
+    },
+    {
+     "link": "https://meli.la/323rBYJ",
+     "nome": "Mesinha infantil de madeira com tampo verde",
+     "x": 44,
+     "y": 72
+    },
+    {
+     "link": "https://meli.la/2VETi1n",
+     "nome": "Estante de metal vermelha com prateleiras abertas",
+     "x": 35,
+     "y": 53
+    },
+    {
+     "link": "https://meli.la/24c9Hz2",
+     "nome": "Guarda-roupa branco com gavetas",
+     "x": 17,
+     "y": 49
+    },
+    {
+     "link": "https://meli.la/2Jwoxnk",
+     "nome": "Sofá dobrável infantil de veludo cotelê verde",
+     "x": 10,
+     "y": 71
+    },
+    {
+     "link": "https://meli.la/25ZFDpS",
+     "nome": "Tapete de algodão bege texturizado",
+     "x": 52,
+     "y": 90
+    },
+    {
+     "link": "https://meli.la/23gdPZH",
+     "nome": "Conjunto de quadros decorativos infantis com moldura de madeira",
+     "x": 82,
+     "y": 42
+    },
+    {
+     "link": "https://meli.la/2j7nC1w",
+     "nome": "Cesto de palha com alça",
+     "x": 34,
+     "y": 62
+    },
+    {
+     "link": "https://meli.la/24c9Hz2",
+     "nome": "Arandela",
+     "x": 66.8,
+     "y": 40.4
+    }
+   ]
+  },
+  {
+   "titulo": "Luminárias delicadas para quarto de menina",
+   "tipo": "Luminárias quarto",
+   "foto": "fotos/c084c84ac8835ca2e79dfb1f85be5e21.jpg",
+   "alt": "Colagem com três abajures infantis: um com base de coelhinho, um com laço rosa e um com base de esferas rosa, sobre papel de parede listrado.",
+   "descricao": "Seleção de três abajures em tons suaves de creme e rosa, com formatos lúdicos como coelhinho, laço e esferas. Eles criam uma luz aconchegante que favorece a rotina de acalmar o corpo antes de dormir e a hora da leitura noturna.",
+   "itens": [
+    {
+     "link": "https://meli.la/1zcDge2",
+     "nome": "Abajur com base de coelhinho bege e cúpula plissada ondulada",
+     "x": 29,
+     "y": 50
+    },
+    {
+     "link": "https://meli.la/1rakSVz",
+     "nome": "Abajur branco com laço rosa e cúpula com borda recortada",
+     "x": 59,
+     "y": 62
+    },
+    {
+     "link": "https://meli.la/1Cwhr9C",
+     "nome": "Abajur rosa com base de esferas empilhadas e cúpula plissada rosa clara",
+     "x": 84,
+     "y": 56
     }
    ]
   }
