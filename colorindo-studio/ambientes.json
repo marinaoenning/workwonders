@@ -2,6 +2,7 @@
  "_como_preencher": "Gerado a partir do painel do Colorindo Studio (botão Publicar site). Atualizado em 2026-12-31T20:20:25.722Z",
  "ambientes": [
   {
+   "secao": "ambiente",
    "titulo": "Quarto infantil com cantinho de leitura",
    "tipo": "Quarto",
    "foto": "fotos/b5e7325432e2b84ce64d8bd40b7df0ee.jpg",
@@ -53,6 +54,7 @@
    ]
   },
   {
+   "secao": "ambiente",
    "titulo": "Espaço de brincar",
    "tipo": "Brincar",
    "foto": "fotos/cfc8b4c6de6d7baa640785b52d3aa56b.jpg",
@@ -116,6 +118,7 @@
    ]
   },
   {
+   "secao": "ambiente",
    "titulo": "Quarto compartilhado com beliche em madeira",
    "tipo": "Quarto",
    "foto": "fotos/fd45a5557da26a3bbb26c3d2c62ffa88.jpg",
@@ -173,6 +176,7 @@
    ]
   },
   {
+   "secao": "ambiente",
    "titulo": "Quarto infantil aconchegante e colorido",
    "tipo": "Quarto",
    "foto": "fotos/58fbb14e4c80a666a720d486d5bd73d5.jpg",
@@ -236,6 +240,7 @@
    ]
   },
   {
+   "secao": "selecao",
    "titulo": "Luminárias delicadas para quarto de menina",
    "tipo": "Luminárias quarto",
    "foto": "fotos/c084c84ac8835ca2e79dfb1f85be5e21.jpg",

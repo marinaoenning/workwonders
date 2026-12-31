@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://marinaoenning.github.io/workwonders/assets/compartilhar-colorindo.jpg">
 <meta name="description" content="Colorindo Studio, da Work Wonders: inspirações de ambientes infantis com os links de compra dos objetos que aparecem em cada foto.">
-<meta name="claude:search" content="Colorindo Studio, de Marina Oenning (Work Wonders): galeria de ambientes infantis — quartos, cantinhos de leitura e espaços de brincar — com a lista e os links de compra dos objetos de cada foto.">
+<meta name="claude:search" content="Colorindo Studio, de Marina Oenning (Work Wonders): galeria de ambientes infantis — quartos, cantinhos de leitura e espaços de brincar — e de seleções de objetos, com a lista e os links de compra de cada item.">
 <link rel="icon" href="../assets/icone-workwonders.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
 <style>
@@ -45,7 +45,13 @@ a{color:inherit}
 .capa p{max-width:58ch;font-size:clamp(17px,1.9vw,19px)}
 .capa .star{position:absolute;color:#c9302c;width:var(--s);height:var(--s)}
 @media(max-width:820px){.capa .star{display:none}}
-.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:clamp(32px,5vw,48px) 0 26px}
+.abas{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:clamp(28px,4vw,44px) 0 0}
+.abas button{font:600 clamp(18px,2vw,21px)/1.2 Lora,Georgia,serif;padding:14px clamp(14px,2.4vw,24px) 12px;border:0;background:none;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;min-height:48px}
+.abas button[aria-selected=true]{color:var(--ink);border-bottom-color:#e2523f}
+.abas button small{font:600 13px/1 "Nunito Sans",sans-serif;color:var(--mute);margin-left:6px}
+.abas button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.abas-txt{color:var(--mute);font-size:15px;margin:14px 0 0;max-width:70ch}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
 .filtros button{font:600 15px/1 "Nunito Sans",sans-serif;padding:11px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .filtros button[aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:#fff}
 .filtros button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -93,6 +99,7 @@ a{color:inherit}
 .fim .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 .fim a{color:#efe8db}
 .fim img{height:30px;width:auto}
+@media(max-width:560px){.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.amb{border-radius:14px}.amb .corpo{padding:10px 11px 12px}.amb h2{font-size:15px;line-height:1.2}.amb .qt{font-size:12px}.amb .ver{display:none}.amb .tipo{font-size:10px;margin-bottom:6px}.filtros button{padding:9px 14px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -116,7 +123,9 @@ a{color:inherit}
 </div></section>
 
 <main class="wrap" id="ambientes">
-  <div class="filtros" role="group" aria-label="Filtrar ambientes" hidden></div>
+  <div class="abas" role="tablist" aria-label="Seções" hidden><button type="button" role="tab" data-aba="ambiente" aria-selected="true">Ambientes<small></small></button><button type="button" role="tab" data-aba="selecao" aria-selected="false">Seleções<small></small></button></div>
+  <p class="abas-txt" hidden></p>
+  <div class="filtros" role="group" aria-label="Filtrar por tipo" hidden></div>
   <div class="grade" aria-live="polite"></div>
   <dialog class="det" id="det" aria-label="Ambiente"></dialog>
   <p class="aviso">Alguns links podem ser de parceiros ou afiliados: se você comprar por eles, a Work Wonders pode receber uma pequena comissão, sem custo extra para você. Preços e disponibilidade são definidos por cada loja.</p>
@@ -133,12 +142,14 @@ a{color:inherit}
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const url = s => /^https:\/\//i.test(s || '') ? s : '';
   const lojaDe = (it) => { if (it.loja) return it.loja; try { const h = new URL(it.link).hostname.replace(/^www\./, ''); return /(^|\.)(meli\.la|mercadolivre\.com\.br|mercadolibre\.com)$/.test(h) ? 'Mercado Livre' : /amzn\.to|amazon\.com\.br/.test(h) ? 'Amazon' : h; } catch (e) { return ''; } };
-  let lista = [], filtro = '';
+  let lista = [], filtro = '', aba = location.hash === '#selecoes' ? 'selecao' : 'ambiente';
+  const abas = document.querySelector('.abas'), abasTxt = document.querySelector('.abas-txt');
+  const secaoDe = a => a.secao === 'selecao' ? 'selecao' : 'ambiente';
   const vazio = () => `<div class="vazio"><h2>Os primeiros ambientes estão chegando</h2><p>Em breve, quartos, cantinhos de leitura e espaços de brincar com a lista de tudo o que aparece em cada foto.</p><p><a href="https://www.instagram.com/colorindo.studio/" target="_blank" rel="noopener">Acompanhe no Instagram @colorindo.studio</a></p></div>`;
   const cartao = (a, i) => {
     const n = (a.itens || []).length;
     return `<button type="button" class="amb" data-i="${i}" aria-label="Ver ${esc(a.titulo)}"><div class="foto"><img src="${esc(a.foto)}" alt="${esc(a.alt || a.titulo)}" loading="lazy"></div>
-      <div class="corpo">${a.tipo ? `<div class="tipo">${esc(a.tipo)}</div>` : ''}<h2>${esc(a.titulo)}</h2><span class="qt">${n} ${n === 1 ? 'objeto' : 'objetos'} com link</span><br><span class="ver">Ver ambiente →</span></div></button>`;
+      <div class="corpo">${a.tipo ? `<div class="tipo">${esc(a.tipo)}</div>` : ''}<h2>${esc(a.titulo)}</h2><span class="qt">${n} ${n === 1 ? 'objeto' : 'objetos'}</span><br><span class="ver">${secaoDe(a) === 'selecao' ? 'Ver seleção →' : 'Ver ambiente →'}</span></div></button>`;
   };
   const det = document.getElementById('det');
   let aberto = -1, visiveis = [];
@@ -161,18 +172,29 @@ a{color:inherit}
   });
   det.addEventListener('mouseover', e => { const t = e.target.closest('[data-j]'); marca(t ? t.dataset.j : null); });
   det.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const k = visiveis.indexOf(aberto) + (e.key === 'ArrowRight' ? 1 : -1); if (visiveis[k] != null) abre(visiveis[k]); } });
+  const TXT = {ambiente: 'Espaços completos para inspirar: toque numa foto para ver os objetos numerados e onde encontrá-los.', selecao: 'Objetos que indicamos por si só, fora de um ambiente: luminárias, brinquedos, decoração e outras escolhas.'};
+  const montaFiltros = () => {
+    const tipos = [...new Set(lista.filter(a => secaoDe(a) === aba).map(a => a.tipo).filter(Boolean))];
+    if (!tipos.includes(filtro)) filtro = '';
+    filtros.hidden = tipos.length < 2;
+    filtros.innerHTML = tipos.length < 2 ? '' : ['', ...tipos].map(t => `<button type="button" data-t="${esc(t)}">${t ? esc(t) : 'Todos'}</button>`).join('');
+  };
   const pinta = () => {
-    const vis = lista.map((a, i) => [a, i]).filter(([a]) => !filtro || a.tipo === filtro);
+    const nA = lista.filter(a => secaoDe(a) === 'ambiente').length, nS = lista.length - nA;
+    abas.hidden = !nS; abasTxt.hidden = !nS;
+    if (!nS) aba = 'ambiente';
+    abas.querySelectorAll('button').forEach(b => { const on = b.dataset.aba === aba; b.setAttribute('aria-selected', String(on)); b.querySelector('small').textContent = b.dataset.aba === 'selecao' ? nS : nA; });
+    abasTxt.textContent = TXT[aba];
+    const vis = lista.map((a, i) => [a, i]).filter(([a]) => secaoDe(a) === aba && (!filtro || a.tipo === filtro));
     visiveis = vis.map(([, i]) => i);
     grade.innerHTML = vis.length ? vis.map(([a, i]) => cartao(a, i)).join('') : vazio();
     filtros.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === filtro)));
   };
+  abas.addEventListener('click', e => { const b = e.target.closest('[data-aba]'); if (!b || b.dataset.aba === aba) return; aba = b.dataset.aba; filtro = ''; try { history.replaceState(null, '', aba === 'selecao' ? '#selecoes' : location.pathname); } catch (er) {} montaFiltros(); pinta(); });
   filtros.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { filtro = b.dataset.t; pinta(); } });
   fetch('ambientes.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => {
     lista = Array.isArray(d.ambientes) ? d.ambientes : [];
-    const tipos = [...new Set(lista.map(a => a.tipo).filter(Boolean))];
-    if (tipos.length > 1) { filtros.hidden = false; filtros.innerHTML = ['', ...tipos].map(t => `<button type="button" data-t="${esc(t)}">${t ? esc(t) : 'Todos'}</button>`).join(''); }
-    pinta();
+    montaFiltros(); pinta();
   });
 })();
 </script>
